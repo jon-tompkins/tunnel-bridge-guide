@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Ratspeak Tunnel — Bridge In</title>
+<style>
+  :root {
+    --bg: #0d0f12;
+    --panel: #15181d;
+    --panel2: #1b1f26;
+    --line: #262b33;
+    --ink: #e8eaed;
+    --muted: #98a2b3;
+    --accent: #ff7a3c;
+    --accent-dim: #ff7a3c22;
+    --ok: #4ade80;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 40px 20px 80px; }
+  header { margin-bottom: 8px; }
+  .badge {
+    display: inline-block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-dim); border: 1px solid var(--accent);
+    padding: 3px 10px; border-radius: 999px; margin-bottom: 16px;
+  }
+  h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -.02em; }
+  .sub { color: var(--muted); font-size: 17px; margin: 0 0 28px; }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 36px 0 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 4px 4px; }
+  ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+  ol.steps > li {
+    counter-increment: s; position: relative; padding: 18px 18px 18px 60px;
+    border-bottom: 1px solid var(--line);
+  }
+  ol.steps > li:last-child { border-bottom: 0; }
+  ol.steps > li::before {
+    content: counter(s); position: absolute; left: 16px; top: 16px;
+    width: 30px; height: 30px; border-radius: 50%; background: var(--accent-dim);
+    color: var(--accent); border: 1px solid var(--accent);
+    display: grid; place-items: center; font-weight: 700; font-size: 14px;
+  }
+  li .t { font-weight: 600; }
+  li .d { color: var(--muted); font-size: 15px; margin-top: 2px; }
+  .copy {
+    display: flex; align-items: center; gap: 8px; margin-top: 10px;
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 9px;
+    padding: 9px 11px; font-family: var(--mono); font-size: 13px; word-break: break-all;
+  }
+  .copy code { color: var(--ink); flex: 1; }
+  .copy button {
+    flex: none; cursor: pointer; background: transparent; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 6px; padding: 4px 9px; font-size: 12px;
+  }
+  .copy button:hover { color: var(--accent); border-color: var(--accent); }
+  .copy button.ok { color: var(--ok); border-color: var(--ok); }
+  .cmd { font-family: var(--mono); color: var(--accent); }
+  .note {
+    background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    border-radius: 10px; padding: 14px 16px; margin-top: 14px; color: var(--muted); font-size: 14.5px;
+  }
+  .note strong { color: var(--ink); }
+  .warn { border-left-color: #f5a524; }
+  a { color: var(--accent); }
+  footer { margin-top: 40px; color: var(--muted); font-size: 13px; text-align: center; }
+  .kv { color: var(--muted); font-size: 13px; margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">Experimental · v0</span>
+    <h1>Ratspeak Tunnel — Bridge In</h1>
+    <p class="sub">Move your <strong>Ratspeak</strong> from Base into the mesh. Lock the ERC-20, get the same amount as spendable Ratspeak inside Ratspeak/Reticulum — 1:1, redeemable back to Base anytime.</p>
+  </header>
+
+  <h2>What you need</h2>
+  <div class="card" style="padding:16px 18px">
+    <div>A Reticulum/LXMF client — the <strong>Ratspeak app</strong> (or Sideband).</div>
+    <div class="kv">And some <strong>Ratspeak (ERC-20) on Base</strong> to send in.</div>
+    <div class="copy" style="margin-top:14px">
+      <code id="contract">0xf1e9Baa65d418A9025e1851DD2D37f1AD208bba3</code>
+      <button data-copy="contract">Copy</button>
+    </div>
+    <div class="kv">Ratspeak token contract (Base mainnet · 18 decimals)</div>
+  </div>
+
+  <h2>How to transfer in</h2>
+  <div class="card">
+    <ol class="steps">
+      <li>
+        <div class="t">Open a chat with the Tunnel bot</div>
+        <div class="d">In the Ratspeak app, start a conversation with the bot's LXMF address.</div>
+        <div class="copy">
+          <code id="bot">cbefe49faa951a119932d5ad51e65ee7</code>
+          <button data-copy="bot">Copy</button>
+        </div>
+      </li>
+      <li>
+        <div class="t">Get your personal deposit address</div>
+        <div class="d">Send the bot <span class="cmd">/generate-address</span>. It replies with a Base address that's uniquely yours — anything sent there is credited to <em>you</em>.</div>
+      </li>
+      <li>
+        <div class="t">Send your Ratspeak to that address</div>
+        <div class="d">From any wallet (MetaMask, etc.), transfer Ratspeak (ERC-20) on <strong>Base</strong> to your deposit address. Normal on-chain send — no contract calls.</div>
+      </li>
+      <li>
+        <div class="t">It's auto-credited</div>
+        <div class="d">Within a minute or two the bot detects the deposit and credits your Tunnel balance 1:1. Check with <span class="cmd">/balance</span>.</div>
+      </li>
+      <li>
+        <div class="t">Use it on the mesh</div>
+        <div class="d"><span class="cmd">/pay &lt;address&gt; &lt;amount&gt;</span> to send someone Ratspeak over the mesh, or <span class="cmd">/redeem &lt;amount&gt; &lt;0xAddress&gt;</span> to unlock it back to Base. <span class="cmd">/help</span> lists everything.</div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="note warn">
+    <strong>Heads up — this is an experimental, custodial prototype.</strong> The bridge holds the locked Ratspeak in a hot wallet, and your mesh balance is backed 1:1 by that reserve on the operator's honor — not yet by a trustless multisig or threshold ring (that's the roadmap). Treat it as a demo: <strong>don't bridge in more than you're willing to risk.</strong>
+  </div>
+
+  <div class="note">
+    <strong>Only send Ratspeak, on Base.</strong> Other tokens or other chains aren't recognized and can't be credited or recovered. Send to <em>your own</em> generated deposit address — not to anyone else's.
+  </div>
+
+  <footer>
+    Ratspeak Tunnel · not linked from the main site yet · <a href="https://github.com/jon-tompkins/ratspeak-tokens">source</a>
+  </footer>
+</div>
+
+<script>
+  document.querySelectorAll('button[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var el = document.getElementById(b.getAttribute('data-copy'));
+      navigator.clipboard.writeText(el.textContent.trim()).then(function () {
+        var old = b.textContent; b.textContent = 'Copied'; b.classList.add('ok');
+        setTimeout(function () { b.textContent = old; b.classList.remove('ok'); }, 1400);
+      });
+    });
+  });
+</script>
+</body>
+</html>
